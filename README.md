@@ -35,6 +35,7 @@ barcode_sorter/
 ```bash
 pip install opencv-python pyzbar pyserial flask openpyxl pandas requests
 # Linux เพิ่ม: sudo apt install libzbar0
+# Mac เพิ่ม: brew install zbar
 ```
 
 ### 2. หา index กล้อง

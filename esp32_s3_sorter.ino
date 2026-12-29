@@ -1,3 +1,33 @@
+// ============================================================
+//  esp32_s3_sorter.ino
+//  Board  : ESP32-S3 Dev Module
+//  Library: ESP32Servo  (ติดตั้งผ่าน Arduino Library Manager)
+//
+//  การเชื่อมต่อ:
+//    Servo ซ้าย   → GPIO 16
+//    Servo ขวา    → GPIO 17
+//    LDR (Digital) → GPIO 3   (ต่อ DO/OUT ของ LDR module)
+//
+//  LDR Module (KY-018 หรือ LM393):
+//    VCC → 3.3V,  GND → GND,  DO → GPIO 3
+//    ปรับ Potentiometer บน module เพื่อตั้ง threshold
+//    DO = LOW  (0) → มีแสง (สว่าง)
+//    DO = HIGH (1) → ไม่มีแสง (มืด)
+//    * หมายเหตุ: LDR module ส่วนใหญ่ logic กลับ (active LOW)
+//               ดูข้อมูล datasheet ของ module ที่ใช้
+//
+//  Protocol (Serial 115200):
+//    PC  → ESP32 : "123\n"     → เปิด lane ซ้าย
+//                  "456\n"     → เปิด lane ขวา
+//                  "UNKNOWN\n" → ไม่รู้จัก (อยู่ idle)
+//                  "PING\n"    → ทดสอบ
+//    ESP32 → PC  : "LDR:1\n"  → สว่าง  (DO=LOW → invert → 1)
+//                  "LDR:0\n"  → มืด    (DO=HIGH → invert → 0)
+//                  "OK:123\n"  → ยืนยันรับคำสั่ง
+//                  "OK:456\n"
+//                  "READY\n"   → บอร์ดพร้อม
+// ============================================================
+
 #include <ESP32Servo.h>
 
 // ---- Pin ----
